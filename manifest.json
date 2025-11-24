@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Google Drive Markdown Previewer",
+  "version": "1.0.0",
+  "description": "Beautifully renders Markdown files when viewing them in Google Drive",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://drive.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/file/d/*",
+        "https://drive.google.com/drive/folders/*"
+      ],
+      "js": [
+        "lib/marked.min.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+
